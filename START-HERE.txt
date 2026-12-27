@@ -1,0 +1,66 @@
+Read to Draw 1.0.0 | Kobo setup
+
+Designed for KOReader with Ink Away 4.8.0. One set of rules and one reading
+balance are shared by everyone who uses this Kobo. Everything runs offline.
+
+Install
+1. Unzip this download on a computer. Connect the Kobo by USB.
+2. Find KOReader's plugins folder. On a typical Kobo this is
+   .adds/koreader/plugins on the Kobo drive. Show hidden folders if needed.
+3. Copy the whole readtodraw.koplugin folder into plugins alongside
+   ink-away.koplugin. The result should be:
+   .adds/koreader/plugins/readtodraw.koplugin/main.lua
+4. Eject the Kobo and restart KOReader. Open the top menu, select Tools,
+   then Read to Draw > Parent settings. Choose and confirm your PIN before
+   handing the Kobo to a child. If the menu is missing, check KOReader's
+   plugin manager and restart after enabling the plugin.
+5. Select Reading and drawing progress. If it says canvas control is
+   unavailable, check that Ink Away is installed and enabled.
+
+Try it in a minute
+Set Pages to earn drawing to 1, Drawing minutes to 1 and Seconds on each
+page to 2. Return to a book and read a fresh page until the reward appears.
+Open Ink Away's drawing canvas and make a small mark. When the minute ends,
+check that the reader returns and that the sketch reopens after another
+reading goal. Also try opening Ink Away from the file browser while locked.
+Then set the values you want for everyday use. Defaults are 10 pages,
+15 minutes and 10 seconds on a page.
+
+How it works
+- The reader counts distinct displayed pages across books for each reward.
+  A page counts after the chosen time with the book visible. A jump can
+  count its destination once you read it. Skipped pages earn nothing.
+  EPUB positions are mapped back to pages when the font size changes.
+  Reading progress is saved on each credited page.
+- One reward is available at a time. The next reading round starts once
+  the drawing time runs out. The drawing clock starts when the standalone
+  Ink Away canvas or library opens. Closing it or sleeping pauses the clock.
+  Time used in its menus counts. Ink Away's in-book annotations and book
+  notes stay available separately.
+- A session that crosses the one-minute mark gives a warning. At expiry,
+  Read to Draw asks Ink Away to finish pending edits, save and close.
+  If a dialog is open, finish or dismiss it first. If saving fails, the
+  canvas stays open so the drawing can be recovered.
+- Reading progress and remaining time survive a normal restart. A sudden
+  loss of power can restore up to roughly 15 seconds of drawing credit.
+- Parent settings can pause the rule for 30 minutes, one hour, or until a
+  local time on the Kobo. A time already passed means tomorrow. The pause
+  runs during sleep. Banked minutes and page progress are kept during it.
+  At expiry, any banked minutes are used first. Choose End pause now to
+  return to the rule early. Changing drawing minutes affects future rewards.
+- The PIN covers this plugin's settings. A person with access to KOReader's
+  plugin manager or the Kobo's files can disable it. This is a family reading
+  rule within KOReader, not a whole-device lock.
+
+Remove or reset
+Quit KOReader before changing files. To uninstall, remove only
+readtodraw.koplugin from the plugins folder. To reset a forgotten PIN,
+move settings/readtodraw.lua and any readtodraw.lua.old backup out of
+KOReader's settings folder, then restart and set a new PIN. Resetting
+also clears this plugin's saved progress and settings.
+
+Compatibility
+The entry points were checked against Ink Away 4.8.0 and KOReader source.
+Automated checks used Ink Away's real canvas entry function with simulated
+Kobo screens and time. Physical Kobo operation has not been verified.
+After updating either plugin or KOReader, repeat the quick check above.
