@@ -1,4 +1,4 @@
-Read to Draw 1.0.0 | Kobo setup
+Read to Draw 1.1.0 | Kobo setup
 
 Designed for KOReader with Ink Away 4.8.0. One set of rules and one reading
 balance are shared by everyone who uses this Kobo. Everything runs offline.
@@ -43,6 +43,9 @@ How it works
   canvas stays open so the drawing can be recovered.
 - Reading progress and remaining time survive a normal restart. A sudden
   loss of power can restore up to roughly 15 seconds of drawing credit.
+- Choose Turn Read to Draw off in Parent settings for unlimited drawing.
+  Open Parent settings with your PIN and choose Turn Read to Draw on to
+  resume with the same progress and drawing balance.
 - Parent settings can pause the rule for 30 minutes, one hour, or until a
   local time on the Kobo. A time already passed means tomorrow. The pause
   runs during sleep. Banked minutes and page progress are kept during it.

@@ -1,4 +1,4 @@
-name: Publish Read to Draw 1.0.0
+name: Publish Read to Draw 1.1.0
 on:
   push:
     branches: [main]
@@ -20,6 +20,6 @@ jobs:
           for file in main.lua _meta.lua; do
             unzip -p readtodraw.koplugin.zip "readtodraw.koplugin/$file" | cmp - "$file"
           done
-          if ! gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release create v1.0.0 readtodraw.koplugin.zip --target "$GITHUB_SHA" --title "Read to Draw 1.0.0" --notes "Earn Ink Away drawing time by reading in KOReader. Checked against Ink Away 4.8.0 in simulation. Physical Kobo testing is pending."
+          if ! gh release view v1.1.0 >/dev/null 2>&1; then
+            gh release create v1.1.0 readtodraw.koplugin.zip --target "$GITHUB_SHA" --title "Read to Draw 1.1.0" --notes "Adds a permanent off/on switch to PIN-protected Parent settings. Reading progress and earned drawing time are preserved. Checked against Ink Away 4.8.0 in simulation. Physical Kobo testing is pending."
           fi

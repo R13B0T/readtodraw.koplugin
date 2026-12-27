@@ -23,6 +23,7 @@ local function award()
     state.count, state.seen = 0, {}
 end
 local function status()
+    if state.off then return "Read to Draw is off. Drawing is unrestricted." end
     if paused() then return "Free drawing until " .. os.date("%a %H:%M", state.until_at) .. "." end
     if state.balance > 0 then
         local s = math.ceil(state.balance)
@@ -65,6 +66,7 @@ end
 drawTick = function()
     if clock.asleep then return end
     local view = rootCanvas()
+    if state.off then clock.last = nil; return end
     if not view then
         if clock.last then settle(); save() end
         clock.last, clock.warned, clock.expiring = nil, nil, nil
@@ -122,6 +124,7 @@ function Plugin:installGate()
     if ink._read_to_draw then self.connected = true; return end
     local open = ink.openCanvas
     ink.openCanvas = function(instance, ...)
+        if state.off then return open(instance, ...) end
         if not state.pin then tell("Ask a parent to set up Read to Draw in Tools."); return end
         if not paused() and state.balance <= 0 then tell(status(), 4); return end
         local view = open(instance, ...)
@@ -133,7 +136,7 @@ function Plugin:installGate()
     if ink.openPdfAsNotebook then
         local import = ink.openPdfAsNotebook
         ink.openPdfAsNotebook = function(instance, ...)
-            if not state.pin or (not paused() and state.balance <= 0) then
+            if not state.off and (not state.pin or (not paused() and state.balance <= 0)) then
                 instance:openCanvas()
                 return
             end
@@ -170,7 +173,7 @@ function Plugin:armPage(page)
     end
 end
 function Plugin:samplePage()
-    if not self.ready or self.sleeping or not self.page or not state.pin or state.balance > 0 then return end
+    if state.off or not self.ready or self.sleeping or not self.page or not state.pin or state.balance > 0 then return end
     local file = self.document.file
     if not file then return end
     if paused() then
@@ -268,6 +271,24 @@ function Plugin:settings()
     local function add(label, action)
         rows[#rows + 1] = {{ text = label, callback = function() UI:close(dialog); action() end }}
     end
+    local function toggle()
+        settle()
+        state.off = not state.off
+        state.until_at = 0
+        clock.last, clock.free_until = nil, nil
+        UI:unschedule(drawTick)
+        save()
+        self:armPage(self.page)
+        if not state.off and rootCanvas() then nextDraw(0) end
+        tell(state.off and "Read to Draw is off until you turn it on again." or "Read to Draw is on.", 3)
+    end
+    if state.off then
+        add("Turn Read to Draw on", toggle)
+        add("Done", function() end)
+        dialog = Buttons:new{ title = "Parent settings | Read to Draw is off", buttons = rows }
+        UI:show(dialog)
+        return
+    end
     local function number(label, key, max)
         add(label .. ": " .. state[key], function()
             ask(label .. " (1 to " .. max .. ")", tostring(state[key]), false, function(value)
@@ -305,6 +326,7 @@ function Plugin:settings()
         end)
     end)
     if paused() then add("End pause now", function() override(0) end) end
+    add("Turn Read to Draw off", toggle)
     add("Change parent PIN", function() setPin(function() tell("Parent PIN changed.", 2) end) end)
     add("Done", function() end)
     dialog = Buttons:new{ title = "Read to Draw | Parent settings", buttons = rows }
