@@ -1,0 +1,25 @@
+name: Publish Read to Draw 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          unzip -t readtodraw.koplugin.zip
+          for file in main.lua _meta.lua; do
+            unzip -p readtodraw.koplugin.zip "readtodraw.koplugin/$file" | cmp - "$file"
+          done
+          if ! gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release create v1.0.0 readtodraw.koplugin.zip --target "$GITHUB_SHA" --title "Read to Draw 1.0.0" --notes "Earn Ink Away drawing time by reading in KOReader. Checked against Ink Away 4.8.0 in simulation. Physical Kobo testing is pending."
+          fi
